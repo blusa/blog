@@ -24,9 +24,9 @@ Para volver a publicarlo, cambiar la fuente de GitHub Pages a la rama `main`, ca
 
 ## Contenido y alcance
 
-La portada convierte una ilustración de la cantera en una nube de puntos verde y conserva el último cuadro. La sección siguiente explica el cambio de turno con una maqueta de Blender. La página de presentación no se conecta a cámaras ni ejecuta detección en producción.
+La portada convierte una ilustración de la cantera en una nube de puntos verde y conserva el último cuadro. Nueve maquetas de Blender muestran el cambio de turno y ocho ejemplos de uso. La página de presentación no se conecta a cámaras ni ejecuta detección en producción.
 
-El formulario permite elegir un objetivo o escribir una pregunta y descargar un plan local. La estimación de esperas es opcional. El enlace de contacto abre la aplicación de correo con la dirección pública del lab, sin incluir los campos del formulario. El sitio no envía datos a un CRM.
+El enlace de contacto lleva al correo público del laboratorio en la misma página. La dirección se puede seleccionar y copiar. El sitio no pide datos del visitante.
 
 La ilustración de la cantera se creó con AI. Los créditos explican el origen de las imágenes y las licencias SIL de las tipografías se incluyen en `docs/assets/`. El diseño y las pruebas de «Así se mueve tu operación» están en `VOXXEL_DESIGN.md`. La versión anterior, «Cada minuto pesa», corresponde al commit `f12f304`.
 
