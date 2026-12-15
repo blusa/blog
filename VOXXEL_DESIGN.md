@@ -1,22 +1,21 @@
-# Refinamiento de la landing · noviembre de 2026
+# Voxxel.ai · Cada minuto pesa
 
-## Criterio
+La primera pregunta es cuánto espera un camión antes de que lo carguen. La vista aérea muestra la escala de la mina. Al arrastrar el separador se puede ver el mismo camino dibujado con puntos. Esa imagen es una interpretación gráfica de la ilustración, sin datos de detección ni mediciones de campo.
 
-Se aplica [landing-page-design](https://github.com/elayadesign/ai-design-skills/blob/main/skills/landing-page-design/SKILL.md) y su guía complementaria [redesign-existing-projects](https://github.com/elayadesign/redesign-skill/blob/main/skills/redesign-existing-projects/SKILL.md).
+## Dirección visual
 
-El pedido de conservar los colores y el branding tiene prioridad sobre los valores genéricos de las skills. Se mantienen el negro mineral `#111410`, el lima `#d7f45b`, el papel `#f1f2e9`, el logotipo, Space Grotesk y DM Sans. Se conserva el diseño de hero más secciones: los casos de uso se entienden con imágenes de la operación y ejemplos de registro.
+La marca conserva el negro mineral `#111410`, el lima `#d7f45b`, el papel `#f1f2e9` y el logotipo. Anton le da peso al titular y a las horas de la calculadora. Space Grotesk y DM Sans sostienen la navegación y el texto. Las fuentes se sirven localmente.
 
-## Diagnóstico y decisiones
+El encuadre cambia en vertical y en pantallas cuadradas. Mantener sincronizados el elemento `picture`, la regla CSS de la portada y la muestra en Canvas para que el camión coincida de ambos lados del separador. El barrido inicial se omite si la persona prefiere menos movimiento o si el navegador indica ahorro de datos.
 
-- Los recuadros de detección, barridos, polígonos y etiquetas competían con los videos y las fotos. Se eliminan; controles y descripciones quedan fuera de la imagen.
-- Los registros ilustrativos se muestran en un panel separado. El plano de acceso restringido se identifica como un esquema, sin simular resultados sobre una operación real.
-- La tipografía y los espacios se organizan en escalas consistentes. El texto pequeño parte de 12 px; los párrafos principales de 16 px. Se conserva la identidad tipográfica.
-- Una navegación compacta, un menú móvil completo y un CTA coherente hacen más claro el recorrido. Se mantienen navegación por teclado, estados de foco, reproducción manual y movimiento reducido.
-- Las seis preguntas se pueden leer directamente. El cierre presenta una única acción principal, con el alcance real del brief explicado antes de abrirlo.
-- El mensaje intermedio se revela suavemente por palabras. No se agregan movimientos continuos ni efectos de seguimiento sobre los medios.
+## Recorrido
 
-## Alcance funcional
+Los seis casos comparten una escena. Las flechas y los nombres permiten cambiar el tema. Los videos se detienen al salir de la sección, al elegir otro medio o al ocultar la pestaña. La pregunta de cada caso y la acción para definir el piloto preparan el objetivo y el punto de observación correspondientes.
 
-La página sigue siendo HTML, CSS y JavaScript estáticos. Se mantienen las pestañas, el estimador con supuestos editables y el brief descargable. No se agregan dependencias de ejecución, analítica, datos de clientes inventados ni resultados de producción simulados.
+La calculadora expresa tiempo recuperable por mes como viajes diarios × minutos recuperables por viaje × días operativos ÷ 60. Multiplica las horas por el costo que realmente se dejaría de pagar. El escenario de ejemplo da 130 horas y USD 6.500 antes de instalación, software y soporte. Los importes son ilustrativos.
 
-La fuente pública de esta versión es `docs/` en la rama `voxxel-landing`. Los archivos de la versión inicial en otros proyectos no se usan para publicar GitHub Pages.
+El brief se arma en el navegador. Solo el objetivo de reducir esperas incorpora el cálculo válido. Es un archivo descargable para discutir con el equipo. El sitio no envía el formulario.
+
+## Comprobación
+
+Desde la raíz, ejecutar `python3 -m http.server 8080 --bind 127.0.0.1 --directory docs` y abrir [la vista local](http://127.0.0.1:8080/). Probar el separador con teclado y arrastre, cambiar entre vertical y horizontal, recorrer las seis aplicaciones, abrir las preguntas y descargar un brief. Probar también cero, decimales y días fuera del intervalo. Verificar que los enlaces anteriores `#operacion`, `#seguridad`, `#solucion`, `#ahorro` y `#piloto` conserven su destino.

@@ -7,192 +7,168 @@
   const number = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 });
   const hoursNumber = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 });
 
-  const nav = $('#navigation');
-  const menu = $('.menu-toggle');
-  const mobileNav = window.matchMedia('(max-width: 700px)');
-  function setMenu(open) {
-    nav.classList.toggle('open', open);
-    nav.inert = mobileNav.matches && !open;
-    menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    document.body.classList.toggle('menu-open', open);
-    $('main').inert = open;
-    $('.footer').inert = open;
-  }
-  const closeMenu = () => setMenu(false);
-  menu.addEventListener('click', () => {
-    const open = menu.getAttribute('aria-expanded') !== 'true';
-    setMenu(open);
-    if (open) $('a', nav).focus();
-  });
-  $$('#navigation a').forEach(link => link.addEventListener('click', event => {
-    closeMenu();
-    if (mobileNav.matches) {
-      event.preventDefault();
-      const section = $(link.hash);
-      const heading = $('h2', section);
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-      heading.setAttribute('tabindex', '-1');
-      heading.focus({ preventScroll: true });
-      section.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  // Sample the same crop as the photograph, then draw rows of coloured
+  // points. The density follows the rock texture. No camera data is used.
+  const mine = $('.mine');
+  const photo = $('.mine img');
+  const canvas = $('.survey canvas');
+  const view = $('#view');
+  const mode = $('.view-mode');
+  const portrait = matchMedia('(max-aspect-ratio: 1/1)');
+  let sweep;
+  let lastCrop = '';
+  function survey() {
+    if (!photo.complete || !photo.naturalWidth) return;
+    const {clientWidth: w, clientHeight: h} = mine;
+    const crop = [photo.currentSrc, w, h].join(':');
+    if (!w || !h || crop === lastCrop) return;
+    lastCrop = crop;
+    const scale = Math.max(w / photo.naturalWidth, h / photo.naturalHeight);
+    const spacing = Math.max(2.3, Math.sqrt(w*h/210000));
+    const cols = Math.ceil(w/spacing);
+    const rows = Math.ceil(h/spacing);
+    const sampler = document.createElement('canvas');
+    sampler.width = cols;
+    sampler.height = rows;
+    const source = sampler.getContext('2d');
+    const x0 = (photo.naturalWidth - w / scale) * (portrait.matches ? .5 : .58);
+    const y0 = (photo.naturalHeight - h / scale) * (portrait.matches ? .3 : .55);
+    source.drawImage(photo, x0, y0, w/scale, h/scale, 0, 0, cols, rows);
+    let px;
+    try {
+      px = source.getImageData(0, 0, cols, rows).data;
+    } catch {
+      // Some browsers restrict access to pixels when opening a local file.
+      for (const node of [view, mode, $('.survey'), $('.divider')]) node.hidden = true;
+      return;
     }
-  }));
-  $('.header .brand').addEventListener('click', closeMenu);
-  document.addEventListener('keydown', event => {
-    if (menu.getAttribute('aria-expanded') !== 'true') return;
-    if (event.key === 'Escape') { closeMenu(); menu.focus(); }
-    if (event.key === 'Tab') {
-      const first = $('.header .brand');
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); menu.focus(); }
-      else if (!event.shiftKey && document.activeElement === menu) { event.preventDefault(); first.focus(); }
+    const ratio = Math.min(2, devicePixelRatio);
+    canvas.width = w * ratio;
+    canvas.height = h * ratio;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(ratio,ratio);
+    const palette = Array.from({length:256}, (_,i) => {
+      const level = (i/255)**.71;
+      return 'rgb(' + [13+level*219,23+level*232,17+level*92].join(',') + ')';
+    });
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const k = 4 * (row*cols + col);
+        const value = px[k]*.42 + px[k+1]*.48 + px[k+2]*.1;
+        const edge = Math.abs(px[k] - px[Math.max(0,k-4)]);
+        const level = Math.min(255, Math.floor(value*1.45 + edge*3));
+        const size = spacing*(.39+.42*level/255);
+        ctx.fillStyle = palette[level];
+        ctx.fillRect((col + .35*(row%2))*spacing, row*spacing - value*.021, size, size);
+      }
     }
-  });
-  mobileNav.addEventListener('change', closeMenu);
-  closeMenu();
-  if ('IntersectionObserver' in window) {
-    const navObserver = new IntersectionObserver(entries => {
-      entries.filter(entry => entry.isIntersecting).forEach(entry => {
-        $$('#navigation a').forEach(link => {
-          if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-20% 0px -65% 0px' });
-    $$('#navigation a').forEach(link => navObserver.observe($(link.hash)));
   }
+  function setView(value) {
+    mine.style.setProperty('--split', value + '%');
+    view.value = value;
+    mine.classList.toggle('at-end', value <= 0 || value >= 100);
+    view.setAttribute('aria-valuetext', Math.round(100 - value) + '% en puntos');
+    const points = value < 50;
+    if (mode.classList.contains('active') !== points) {
+      mode.classList.toggle('active', points);
+      $('span',mode).textContent = points ? 'Ver ilustración' : 'Ver nube de puntos';
+    }
+  }
+  function glide(from, to) {
+    cancelAnimationFrame(sweep);
+    if (reducedMotion.matches) return setView(to);
+    const start = performance.now();
+    function move(now) {
+      const progress = Math.max(0, Math.min(1, (now-start)/1050));
+      setView(from + (to-from) * (.5 - Math.cos(Math.PI*progress)/2));
+      if (progress < 1) sweep = requestAnimationFrame(move);
+    }
+    sweep = requestAnimationFrame(move);
+  }
+  photo.addEventListener('load', survey);
+  new ResizeObserver(survey).observe(mine);
+  survey();
+  view.addEventListener('input', () => { cancelAnimationFrame(sweep); setView(view.valueAsNumber); });
+  view.addEventListener('pointerdown', () => cancelAnimationFrame(sweep));
+  mode.addEventListener('click', () => glide(view.valueAsNumber, view.valueAsNumber < 50 ? 100 : 0));
+  if (reducedMotion.matches || saveData) setView(78);
+  else glide(35,78);
 
-  const moduleData = {
-    waits: { zone: 'Área de espera', label: 'Espera registrada', value: '06:24', suffix: ' min', insight: 'Un punto de partida para mejorar el flujo.', rows: [['09:41', 'T-014', 'Ingreso a zona', 'Registrado'], ['09:47', 'T-014', 'Inicio de atención', 'Con evidencia']] },
-    trips: { zone: 'Control de ingresos', label: 'Viaje identificado', value: 'T-014', suffix: '', insight: 'Un evento para contrastar con el parte del servicio.', rows: [['09:41', 'T-014', 'Ingreso registrado', 'Con evidencia'], ['10:02', 'T-014', 'Salida registrada', 'Para conciliar']] },
-    fleet: { zone: 'Flujo de vehículos', label: 'Estado observable', value: 'En carga', suffix: '', insight: 'Llegadas y ciclos para evaluar el uso de la flota.', rows: [['09:47', 'T-014', 'En atención', 'Registrado'], ['09:49', 'T-022', 'En espera', 'Con evidencia']] }
+  const topics = $$('.topics button');
+  const subjects = {
+    waits: ['loading','Carga y despacho', $('#case-copy h3').textContent, $('.caption').textContent],
+    trips: ['haul','Control de viajes','¿Qué viajes faltan en el parte?', 'Compará las entradas y salidas visibles con los registros de balanza. Una diferencia te lleva al instante que vale la pena revisar. El peso lo aporta la balanza.'],
+    fleet: ['aerial','Uso de flota','¿Hace falta otro camión?', 'Seguí el ritmo de llegada y la duración de cada ciclo. Antes de ampliar la flota, probá cómo cambia la fila al espaciar los despachos.'],
+    ppe: ['people','Seguridad de personas','Antes de entrar al frente.', 'En un punto de paso, revisá posibles faltas de casco o chaleco. La imagen del evento le da contexto al responsable de seguridad.'],
+    access: ['aerial','Accesos','Cada zona tiene su horario.', 'Definí los límites y horarios de cada sector. El equipo de seguridad puede revisar el momento en que una persona o un vehículo cruza una zona restringida.'],
+    assets: ['loading','Control patrimonial','El último movimiento del día.', 'Detectá actividad fuera de horario en depósitos y perímetros. Contrastá el evento con las autorizaciones del turno antes de intervenir.']
   };
   let selectedGoal = 'waits';
-  function activateModule(key) {
-    const data = moduleData[key];
-    if (!data) return;
-    selectedGoal = key;
-    $$('.module-tab').forEach(tab => { const selected = tab.dataset.module === key; tab.classList.toggle('active', selected); tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1; });
-    $('#module-panel').setAttribute('aria-labelledby', `tab-${key}`);
-    $('#zone-caption').textContent = data.zone;
-    $('#metric-label').textContent = data.label;
-    const metric = $('#metric-value');
-    metric.replaceChildren(document.createTextNode(data.value));
-    if (data.suffix) { const suffix = document.createElement('span'); suffix.textContent = data.suffix; metric.appendChild(suffix); }
-    $('#metric-insight').textContent = data.insight;
-    $('#activity-log').replaceChildren(...data.rows.map(row => {
-      const container = document.createElement('div');
-      row.forEach((value, index) => { const node = document.createElement(index === 1 ? 'b' : 'span'); node.textContent = value; if (index === 3) node.className = 'log-status'; container.appendChild(node); });
-      return container;
-    }));
+  let selectedIndex = 0;
+  let visible = false;
+  let paused = reducedMotion.matches || saveData;
+  const play = $('.play');
+  const videos = $$('figure video');
+  function videoState() {
+    const video = $('figure video:not([hidden])');
+    play.hidden = !video;
+    if (!video) return;
+    play.textContent = video.paused ? '▶' : 'Ⅱ';
+    play.setAttribute('aria-label',video.paused ? 'Reproducir video' : 'Pausar video');
   }
-  function tabKeys(tabs, activate, keyName) {
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => activate(tab.dataset[keyName]));
-      tab.addEventListener('keydown', event => {
-        if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
-        event.preventDefault();
-        let target = index;
-        if (event.key === 'Home') target = 0;
-        else if (event.key === 'End') target = tabs.length - 1;
-        else target = (index + (['ArrowDown', 'ArrowRight'].includes(event.key) ? 1 : -1) + tabs.length) % tabs.length;
-        activate(tabs[target].dataset[keyName]); tabs[target].focus();
-      });
-    });
+  function syncVideo() {
+    for (const v of videos) {
+      if (!v.hidden && !paused && visible && !document.hidden) v.play().catch(videoState);
+      else v.pause();
+    }
+    videoState();
   }
-  tabKeys($$('.module-tab'), activateModule, 'module');
-
-  const securityLabels = { ppe: 'Casco y chaleco en puntos de paso', access: 'Zonas y horarios definidos por tu equipo', assets: 'Movimientos en perímetros y accesos' };
-  function activateSecurity(key) {
-    if (!securityLabels[key]) return;
-    selectedGoal = key;
-    $$('.security-tab').forEach(tab => { const selected = tab.dataset.security === key; tab.classList.toggle('active', selected); tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1; });
-    $$('.security-scene').forEach(scene => { scene.hidden = scene.dataset.scene !== key; });
-    $('#security-panel').setAttribute('aria-labelledby', `security-tab-${key}`);
-    $('#security-event-label').textContent = securityLabels[key];
+  for (const v of videos) {
+    v.addEventListener('playing', videoState);
+    v.addEventListener('pause', videoState);
   }
-  tabKeys($$('.security-tab'), activateSecurity, 'security');
-
-  const videos = $$('video');
-  const manuallyPaused = new Set();
-  const visibleVideos = new Set();
-  function updateVideoControl(video) {
-    const button = $(`[data-video-toggle="${video.id}"]`);
-    if (!button || button.disabled) return;
-    $('.pause-symbol', button).textContent = video.paused ? '▶' : 'Ⅱ';
-    const text = $('.control-text', button);
-    if (text) text.textContent = video.paused ? 'Reproducir' : 'Pausar';
-    button.setAttribute('aria-label', video.paused ? 'Reproducir video' : 'Pausar video');
-    button.setAttribute('aria-pressed', String(!video.paused));
-  }
-  async function playVideo(video) {
-    const button = $(`[data-video-toggle="${video.id}"]`);
-    if (button.disabled) return;
-    button.setAttribute('aria-busy', 'true');
-    if (video.readyState < 2) $('.control-text', button).textContent = 'Cargando';
-    try { await video.play(); } catch { updateVideoControl(video); }
-    finally { button.removeAttribute('aria-busy'); }
-  }
-  videos.forEach(video => {
-    if (reducedMotion.matches || saveData) { video.removeAttribute('autoplay'); video.pause(); }
-    ['play', 'pause', 'loadeddata', 'ended'].forEach(event => video.addEventListener(event, () => updateVideoControl(video)));
-    const videoError = () => {
-      const label = $('.video-fallback', video.closest('.media-surface'));
-      if (label) label.hidden = false;
-      const button = $(`[data-video-toggle="${video.id}"]`);
-      button.disabled = true;
-      button.removeAttribute('aria-busy');
-      button.setAttribute('aria-label', 'Video no disponible');
-      $('.control-text', button).textContent = 'No disponible';
-    };
-    video.addEventListener('error', videoError);
-    $$('source', video).forEach(source => source.addEventListener('error', videoError));
-    updateVideoControl(video);
-    $(`[data-video-toggle="${video.id}"]`).addEventListener('click', () => {
-      if (video.paused) { manuallyPaused.delete(video.id); playVideo(video); }
-      else { manuallyPaused.add(video.id); video.pause(); }
-    });
+  play.addEventListener('click', () => {
+    paused = !$('figure video:not([hidden])').paused;
+    syncVideo();
   });
-  if ('IntersectionObserver' in window) {
-    const videoObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      const video = entry.target;
-      if (entry.isIntersecting) visibleVideos.add(video); else visibleVideos.delete(video);
-      if (entry.isIntersecting && !manuallyPaused.has(video.id) && !reducedMotion.matches && !saveData && !document.hidden) playVideo(video);
-      else if (!entry.isIntersecting) video.pause();
-    }), { threshold: .25 });
-    videos.forEach(video => videoObserver.observe(video));
-    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { if (!reducedMotion.matches) entry.target.classList.add('motion-enter'); revealObserver.unobserve(entry.target); } }), { threshold: .1 });
-    $$('.section-heading, .workflow-heading, .savings-copy, .pilot-content, .faq-heading').forEach(element => revealObserver.observe(element));
-  }
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) videos.forEach(video => video.pause());
-    else if (!reducedMotion.matches && !saveData) visibleVideos.forEach(video => { if (!manuallyPaused.has(video.id)) playVideo(video); });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncVideo();
+  }).observe($('figure'));
+  document.addEventListener('visibilitychange',syncVideo);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) { paused = true; cancelAnimationFrame(sweep); syncVideo(); }
   });
-  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) videos.forEach(video => video.pause()); });
 
-  const statement = $('.word-reveal');
-  const words = $$('span', statement);
-  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-    statement.classList.add('is-observed');
-    let inView = false;
-    let queued = false;
-    const revealWords = () => {
-      queued = false;
-      if (!inView) return;
-      words.forEach((word, index) => {
-        if (word.getBoundingClientRect().top < window.innerHeight * .85 - index * 24) word.classList.add('is-visible');
-      });
-      if (words.every(word => word.classList.contains('is-visible'))) {
-        window.removeEventListener('scroll', queueReveal);
-        window.removeEventListener('resize', queueReveal);
-        statementObserver.disconnect();
-      }
-    };
-    const queueReveal = () => { if (!queued && inView) { queued = true; requestAnimationFrame(revealWords); } };
-    const statementObserver = new IntersectionObserver(entries => { inView = entries[0].isIntersecting; queueReveal(); });
-    statementObserver.observe(statement);
-    window.addEventListener('scroll', queueReveal, { passive: true });
-    window.addEventListener('resize', queueReveal);
+  function selectTopic(index) {
+    selectedIndex = (index + topics.length) % topics.length;
+    selectedGoal = topics[selectedIndex].dataset.topic;
+    const [media, label, title, caption] = subjects[selectedGoal];
+    for (const item of $$('figure img,figure video')) item.hidden = item.id !== media;
+    for (const item of topics) {
+      if (item.dataset.topic === selectedGoal) item.setAttribute('aria-current','true');
+      else item.removeAttribute('aria-current');
+    }
+    $('.index').textContent = '0'+(selectedIndex+1)+' / 06';
+    $('#case-copy .label').textContent = label;
+    $('#case-copy h3').textContent = title;
+    $('.caption').textContent = caption;
+    $('figcaption').textContent = media === 'haul' ? 'Ilustración' : 'Imagen de referencia';
+    if (!reducedMotion.matches) $('#case-copy').animate(
+      [{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+      {duration:380,easing:'ease-out'}
+    );
+    syncVideo();
   }
+  topics.forEach((button,i) => button.addEventListener('click', () => selectTopic(i)));
+  for (const button of $$('[data-step]')) button.addEventListener('click', () => selectTopic(selectedIndex + Number(button.dataset.step)));
+  function openSection() {
+    if (location.hash === '#seguridad' || location.hash === '#operacion') {
+      selectTopic(location.hash === '#seguridad' ? 3 : 0);
+    }
+  }
+  openSection();
+  addEventListener('hashchange',openSection);
 
   const calcInputs = Object.fromEntries(['trips', 'minutes', 'days', 'rate'].map(key => [key, $(`#${key}`)]));
   let savingsScenario = null;
@@ -201,22 +177,21 @@
     const valid = Object.values(calcInputs).every(input => input.value !== '' && input.checkValidity() && Number.isFinite(input.valueAsNumber));
     $('#trips-value').textContent = number.format(values.trips);
     $('#minutes-value').textContent = `${number.format(values.minutes)} min`;
+    for (const knob of [calcInputs.trips,calcInputs.minutes]) {
+      knob.style.setProperty('--level', 100 * knob.valueAsNumber / Number(knob.max) + '%');
+    }
     $('#calc-error').hidden = valid;
     if (!valid) {
-      $('#calc-error').textContent = 'Usá entre 1 y 31 días y un costo evitable válido, igual o mayor a cero.';
+      $('#calc-error').textContent = 'Usá de 1 a 31 días y un costo por hora entre USD 0 y 10.000, con hasta dos decimales.';
       $('#savings-value').textContent = '—'; $('#hours-value').textContent = '—'; savingsScenario = null; return;
     }
     const hours = values.trips * values.minutes * values.days / 60;
     const savings = hours * values.rate;
     savingsScenario = { ...values, hours, savings };
-    const formattedSavings = number.format(savings);
-    $('#savings-value').textContent = formattedSavings;
-    $('.money').classList.toggle('long-value', formattedSavings.length > 7);
-    $('#hours-value').textContent = hoursNumber.format(hours);
-    const path = savings === 0 ? 'M6 28H122' : 'M6 28 32 23 58 18 84 12 122 3';
-    $('#savings-chart .chart-line').setAttribute('d', path);
-    $('#savings-chart circle').setAttribute('cy', savings === 0 ? '28' : '3');
-    $('#savings-chart').setAttribute('aria-label', `Escenario ilustrativo: USD ${number.format(savings)} de ahorro bruto potencial por mes. No es un resultado observado.`);
+    $('#savings-value').textContent = number.format(savings);
+    const formattedHours = hoursNumber.format(hours);
+    $('#hours-value').textContent = formattedHours;
+    $('.hours').classList.toggle('compact', formattedHours.length > 5);
   }
   Object.values(calcInputs).forEach(input => input.addEventListener('input', updateCalculator));
   updateCalculator();
@@ -236,7 +211,7 @@
   pilotGoal.addEventListener('change', () => { $('#brief-preview p').textContent = scopeCopy[pilotGoal.value]; });
   let dialogTrigger = null;
   function openDialog(dialog, trigger) {
-    closeMenu(); dialogTrigger = trigger;
+    dialogTrigger = trigger;
     if (!dialog.open) dialog.showModal();
   }
   $$('[data-open-pilot]').forEach(button => button.addEventListener('click', () => {
