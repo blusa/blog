@@ -124,8 +124,9 @@ summary { cursor:pointer;font-weight:600;padding:.5em 0;letter-spacing:-.02em }
 footer,.error-page { background:var(--stone);color:var(--paper) }
 footer { gap:2.2em;font-size:clamp(14px,1vw,20px);padding:clamp(26px,4vw,90px) var(--edge);flex-wrap:wrap }
 footer a,footer button { padding:12px 0 }
-.lab { font:600 1.42em Space,sans-serif;letter-spacing:-.045em;margin-right:auto }
-.lab span { font:400 .94em Arial;color:var(--lime) }
+.lab { display:flex;align-items:center;gap:.65em;margin-right:auto }
+.lab img { width:clamp(138px,11.8vw,200px);height:auto;margin-top:.34em }
+.lab span { font:400 1.32em/1 Arial;color:var(--lime) }
 dialog {
   max-width:min(620px,93vw);max-height:92svh;border:none;padding:clamp(24px,4.2vw,56px);margin:auto;
   color:var(--stone);background:var(--paper);overscroll-behavior:contain;
