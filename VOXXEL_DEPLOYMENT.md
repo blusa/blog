@@ -30,6 +30,8 @@ La portada convierte una ilustración de la cantera en una nube de puntos verde 
 
 El enlace de contacto lleva al correo público del laboratorio en la misma página. La dirección se puede seleccionar y copiar. El sitio no pide datos del visitante.
 
+La portada y la página de error usan los SVG de NVIDIA Inception y Google for Startups en blanco sobre transparente. Al actualizarlos, mantener los dos archivos de `docs/assets/` sincronizados con `site/lab/` del [sitio de Datarock](https://github.com/datarockai/website). Comprobar también el acceso desde una ruta inexistente con varias carpetas.
+
 La ilustración de la cantera se creó con AI. Los créditos explican el origen de las imágenes y las licencias SIL de las tipografías se incluyen en `docs/assets/`. El diseño y las pruebas de «Así se mueve tu operación» están en `VOXXEL_DESIGN.md`. La versión anterior, «Cada minuto pesa», corresponde al commit `f12f304`.
 
 La landing anterior al refinamiento se conserva en la etiqueta `archive/voxxel-before-refinement-2026-11-03`, commit `37ee5452fafb899a4ba0948571fbbeb7c45d8ba2`. Para volver a esa versión se puede revertir el commit del refinamiento y publicar el revert en `voxxel-landing`, sin cambiar el dominio ni reescribir el historial.
