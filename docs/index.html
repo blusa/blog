@@ -15,9 +15,9 @@
   <link rel="canonical" href="https://voxxel.ai/">
   <title>Voxxel.ai — Visión artificial para minas, plantas y depósitos</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261215.6">
+  <link rel="stylesheet" href="styles.css?v=20261215.7">
   <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="app.js?v=20261215.6" defer></script>
+  <script src="app.js?v=20261215.7" defer></script>
   <noscript><style>[data-open-dialog]{display:none}</style></noscript>
 </head>
 <body>
@@ -66,57 +66,73 @@
         <p>Dos camiones esperan frente al galpón. El personal que sale de la planta tiene que cruzar justo por ahí.</p>
         <p>Con las cámaras del patio podés ver a qué hora coinciden y qué pasa si corrés unos minutos el despacho de los camiones.</p>
       </div>
-      <figure>
-        <img src="assets/turno.webp" alt="Maqueta de un patio industrial. La trayectoria de los peatones que salen de la portería cruza la de dos camiones que esperan para entrar al galpón." width="1660" height="1318" loading="lazy">
+      <figure class="scene" data-src="assets/turno.mp4">
+        <img src="assets/turno.webp?v=2" alt="Maqueta de un patio industrial. La trayectoria de los peatones que salen de la portería cruza la de dos camiones que esperan para entrar al galpón." width="1242" height="1010" loading="lazy">
       </figure>
     </section>
 
     <div class="examples" id="ejemplos">
       <section id="flujos" aria-labelledby="flows-title">
-        <img src="assets/flujos.webp" alt="Un colectivo junto a la portería. Dos grupos pasan por los molinetes en sentidos opuestos." width="1450" height="875" loading="lazy">
+        <figure class="scene" data-src="assets/flujos.mp4">
+          <img src="assets/flujos.webp?v=2" alt="Un colectivo junto a la portería. Dos grupos pasan por los molinetes en sentidos opuestos." width="1138" height="728" loading="lazy">
+        </figure>
         <h2 id="flows-title">¿A qué hora se llena la portería?</h2>
         <p>Voxxel cuenta entradas y salidas por franja horaria. Si el pico coincide con la llegada de los colectivos, podés anticiparte y abrir otro molinete.</p>
       </section>
 
       <section id="accesos" aria-labelledby="access-title">
-        <img src="assets/accesos.webp" alt="Una trayectoria naranja cruza el ingreso al sector de mantenimiento, delimitado por un cerco alrededor de dos tanques." width="1373" height="1180" loading="lazy">
+        <figure class="scene" data-src="assets/accesos.mp4">
+          <img src="assets/accesos.webp?v=2" alt="Una trayectoria naranja cruza el ingreso al sector de mantenimiento, delimitado por un cerco alrededor de dos tanques." width="1136" height="996" loading="lazy">
+        </figure>
         <h2 id="access-title">¿Cada ingreso tiene autorización?</h2>
         <p>Compará los cruces a una zona restringida con el registro de accesos. Si entraron dos personas y se leyó una sola credencial, sabés qué momento revisar.</p>
       </section>
 
       <section id="seguridad" aria-labelledby="gear-title">
-        <img src="assets/proteccion.webp" alt="En el vestuario, un operario se prepara junto a los cascos y otros dos pasan al área de trabajo con casco y chaleco." width="1450" height="819" loading="lazy">
+        <figure class="scene" data-src="assets/proteccion.mp4">
+          <img src="assets/proteccion.webp?v=2" alt="En el vestuario, un operario se prepara junto a los cascos y otros dos pasan al área de trabajo con casco y chaleco." width="1136" height="688" loading="lazy">
+        </figure>
         <h2 id="gear-title">¿Casco y chaleco puestos?</h2>
         <p>Voxxel señala los ingresos en los que no se ve el casco o el chaleco. El equipo de seguridad puede revisar ese momento y confirmar si faltaba protección.</p>
       </section>
 
       <section id="trayectorias" aria-labelledby="routes-title">
-        <img src="assets/cruces.webp" alt="En un depósito, las trayectorias de un autoelevador y un peatón se encuentran en la senda entre estanterías." width="1450" height="1115" loading="lazy">
+        <figure class="scene" data-src="assets/cruces.mp4">
+          <img src="assets/cruces.webp?v=2" alt="En un depósito, las trayectorias de un autoelevador y un peatón se encuentran en la senda entre estanterías." width="1136" height="900" loading="lazy">
+        </figure>
         <h2 id="routes-title">¿Dónde se cruzan peatones y equipos?</h2>
         <p>Antes de cambiar el sentido de un pasillo, medí cuántas veces coinciden un autoelevador y un peatón en la senda. Repetí el conteo con el nuevo recorrido.</p>
       </section>
 
       <section id="espera" aria-labelledby="wait-title">
         <span id="ahorro" class="legacy-anchor" aria-hidden="true"></span>
-        <img src="assets/espera.webp" alt="Dos camiones esperan mientras otros dos ocupan los muelles de carga del galpón." width="1450" height="901" loading="lazy">
+        <figure class="scene" data-src="assets/espera.mp4">
+          <img src="assets/espera.webp?v=2" alt="Dos camiones esperan mientras otros dos ocupan los muelles de carga del galpón." width="1138" height="748" loading="lazy">
+        </figure>
         <h2 id="wait-title">¿Cuánto se espera en el muelle?</h2>
         <p>Medí el tiempo desde que cada camión se suma a la fila hasta que empieza la carga. Compará los turnos para ver si espaciar las llegadas acorta la espera.</p>
       </section>
 
       <section id="ciclos" aria-labelledby="cycles-title">
-        <img src="assets/ciclos.webp" alt="Dos camiones recorren un circuito entre una excavadora que carga roca y una tolva de descarga." width="1450" height="861" loading="lazy">
+        <figure class="scene" data-src="assets/ciclos.mp4">
+          <img src="assets/ciclos.webp?v=2" alt="Dos camiones recorren un circuito entre una excavadora que carga roca y una tolva de descarga." width="1138" height="718" loading="lazy">
+        </figure>
         <h2 id="cycles-title">¿Dónde pierde tiempo el camión?</h2>
         <p>En cada vuelta, medí por separado la carga, el traslado, las maniobras y la descarga. Una demora junto a la pala se resuelve distinto que una cola frente a la tolva.</p>
       </section>
 
       <section id="pesajes" aria-labelledby="scale-title">
-        <img src="assets/balanza.webp" alt="Un camión cargado de roca se detiene sobre la plataforma de pesaje frente a una barrera." width="1450" height="732" loading="lazy">
+        <figure class="scene" data-src="assets/balanza.mp4">
+          <img src="assets/balanza.webp?v=2" alt="Un camión cargado de roca se detiene sobre la plataforma de pesaje frente a una barrera." width="1138" height="624" loading="lazy">
+        </figure>
         <h2 id="scale-title">¿Cada viaje tiene su ticket?</h2>
         <p>La cámara registra el paso del camión y la balanza aporta el peso. Cruzá los horarios para encontrar viajes sin ticket o registros duplicados.</p>
       </section>
 
       <section id="fuera-de-horario" aria-labelledby="night-title">
-        <img src="assets/noche.webp" alt="Una camioneta circula de noche entre los contenedores y los portones cerrados de un depósito." width="1450" height="950" loading="lazy">
+        <figure class="scene" data-src="assets/noche.mp4">
+          <img src="assets/noche.webp?v=2" alt="Una camioneta circula de noche entre los contenedores y los portones cerrados de un depósito." width="1138" height="780" loading="lazy">
+        </figure>
         <h2 id="night-title">¿Qué se mueve después del cierre?</h2>
         <p>Definí el horario del depósito y revisá los movimientos de personas o vehículos fuera de esa franja. Contrastalos con las entregas y tareas de mantenimiento previstas.</p>
       </section>
