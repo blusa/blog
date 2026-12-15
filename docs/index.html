@@ -1,35 +1,36 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f0e">
-  <meta name="description" content="Voxxel analiza el movimiento de personas y vehículos en minas, plantas y depósitos. Conocé ocho aplicaciones, desde los ingresos por turno hasta los ciclos de carga.">
-  <meta property="og:title" content="Voxxel.ai — Así se mueve tu operación.">
-  <meta property="og:description" content="Con las cámaras de tu operación, seguí trayectorias, revisá los ingresos a zonas restringidas y medí tiempos de espera.">
+  <meta name="description" content="Voxxel uses computer vision to track people and vehicles at mines, plants and warehouses. Explore eight uses, from shift changes to loading cycles.">
+  <meta property="og:title" content="Voxxel.ai — Your operation in motion.">
+  <meta property="og:description" content="Use your existing cameras to trace routes, review access to restricted areas and measure wait times.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://voxxel.ai/">
   <meta property="og:image" content="https://voxxel.ai/assets/cover.jpg?v=2">
-  <meta property="og:image:alt" content="Una nube de puntos verdes dibuja un camión en la curva de una cantera.">
+  <meta property="og:image:alt" content="A green point cloud outlines a truck rounding a bend in a quarry.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://voxxel.ai/">
-  <title>Voxxel.ai — Visión artificial para minas, plantas y depósitos</title>
+  <title data-es="Voxxel.ai — Visión artificial para minas, plantas y depósitos">Voxxel.ai — Computer vision for mines, plants and warehouses</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261215.7">
+  <link rel="stylesheet" href="styles.css?v=20261215.8">
   <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="app.js?v=20261215.7" defer></script>
+  <script src="app.js?v=20261215.8" defer></script>
   <noscript><style>[data-open-dialog]{display:none}</style></noscript>
 </head>
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <a class="skip-link" href="#main" data-es="Saltar al contenido">Skip to content</a>
   <header id="top">
-    <a class="brand" href="#top" aria-label="Voxxel.ai, inicio">
+    <a class="brand" href="#top" aria-label="Voxxel.ai home" data-label-es="Voxxel.ai, inicio">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5h9l5 11 5-11h9L16 31Z" fill="currentColor"/><path d="M12 2h8l-4 9Z" fill="currentColor" opacity=".48"/></svg>
       <span>voxxel<span class="brand-ai">.ai</span></span>
     </a>
-    <nav aria-label="Principal">
-      <a href="#ejemplos">Qué medimos</a>
-      <a class="launch" href="#contacto">Contacto <span aria-hidden="true">↘</span></a>
+    <nav aria-label="Main" data-label-es="Principal">
+      <a href="#ejemplos" data-es="Qué medimos">What we measure</a>
+      <button type="button" id="language" aria-label="Cambiar a español" hidden>ES</button>
+      <a class="launch" href="#contacto"><span data-es="Contacto">Contact</span> <span aria-hidden="true">↘</span></a>
     </nav>
   </header>
   <main id="main">
@@ -37,7 +38,7 @@
       <div class="mine">
         <picture class="quarry">
           <source media="(max-aspect-ratio: 1/1)" srcset="assets/quarry-tall.webp">
-          <img src="assets/quarry.webp" fetchpriority="high" alt="Un camión en la curva de una cantera se transforma en una nube de puntos verdes.">
+          <img src="assets/quarry.webp" fetchpriority="high" alt="A truck rounding a bend in a quarry turns into a cloud of green points." data-alt-es="Un camión en la curva de una cantera se transforma en una nube de puntos verdes.">
         </picture>
         <div class="tint"></div>
         <picture class="cloud" aria-hidden="true">
@@ -46,11 +47,11 @@
         </picture>
       </div>
       <div class="lead">
-        <h1 id="headline">Así se mueve <br>tu operación<span>.</span></h1>
-        <p>Con las cámaras de tu mina, planta o depósito, Voxxel analiza el flujo de personas y vehículos, los accesos y los tiempos de espera.</p>
-        <a class="jump" href="#solucion">Ver los ejemplos <span aria-hidden="true">↓</span></a>
+        <h1 id="headline"><span data-es="Así se mueve">Your operation</span> <br><span data-es="tu operación">in motion</span><span class="dot">.</span></h1>
+        <p data-es="Con las cámaras de tu mina, planta o depósito, Voxxel analiza el flujo de personas y vehículos, los accesos y los tiempos de espera.">Voxxel uses the cameras at your mine, plant or warehouse to measure foot and vehicle traffic, monitor access and track wait times.</p>
+        <a class="jump" href="#solucion"><span data-es="Ver los ejemplos">See examples</span> <span aria-hidden="true">↓</span></a>
       </div>
-      <button class="motion" type="button" hidden aria-label="Repetir la animación">
+      <button class="motion" type="button" hidden aria-label="Replay animation">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path class="replay" d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/>
           <path class="pause" d="M8 5v14m8-14v14"/>
@@ -62,84 +63,84 @@
     <section class="shift" id="solucion" aria-labelledby="shift-title">
       <span id="operacion" class="legacy-anchor" aria-hidden="true"></span>
       <div class="story">
-        <h2 id="shift-title">¿Qué pasa en el cambio de turno?</h2>
-        <p>Dos camiones esperan frente al galpón. El personal que sale de la planta tiene que cruzar justo por ahí.</p>
-        <p>Con las cámaras del patio podés ver a qué hora coinciden y qué pasa si corrés unos minutos el despacho de los camiones.</p>
+        <h2 id="shift-title" data-es="¿Qué pasa en el cambio de turno?">What happens at shift change?</h2>
+        <p data-es="Dos camiones esperan frente al galpón. El personal que sale de la planta tiene que cruzar justo por ahí.">Two trucks are waiting outside the warehouse. Workers leaving the plant have to walk right across their path.</p>
+        <p data-es="Con las cámaras del patio podés ver a qué hora coinciden y qué pasa si corrés unos minutos el despacho de los camiones.">Yard cameras show when their paths cross. Shift the truck dispatch time by a few minutes and see what changes.</p>
       </div>
       <figure class="scene" data-src="assets/turno.mp4">
-        <img src="assets/turno.webp?v=2" alt="Maqueta de un patio industrial. La trayectoria de los peatones que salen de la portería cruza la de dos camiones que esperan para entrar al galpón." width="1242" height="1010" loading="lazy">
+        <img src="assets/turno.webp?v=2" alt="Workers leaving the gatehouse cross the path of two trucks waiting to enter the warehouse." data-alt-es="Maqueta de un patio industrial. La trayectoria de los peatones que salen de la portería cruza la de dos camiones que esperan para entrar al galpón." width="1242" height="1010" loading="lazy">
       </figure>
     </section>
 
     <div class="examples" id="ejemplos">
       <section id="flujos" aria-labelledby="flows-title">
         <figure class="scene" data-src="assets/flujos.mp4">
-          <img src="assets/flujos.webp?v=2" alt="Un colectivo junto a la portería. Dos grupos pasan por los molinetes en sentidos opuestos." width="1138" height="728" loading="lazy">
+          <img src="assets/flujos.webp?v=2" alt="A bus waits at the gate as two groups pass through the turnstiles in opposite directions." data-alt-es="Un colectivo junto a la portería. Dos grupos pasan por los molinetes en sentidos opuestos." width="1138" height="728" loading="lazy">
         </figure>
-        <h2 id="flows-title">¿A qué hora se llena la portería?</h2>
-        <p>Voxxel cuenta entradas y salidas por franja horaria. Si el pico coincide con la llegada de los colectivos, podés anticiparte y abrir otro molinete.</p>
+        <h2 id="flows-title" data-es="¿A qué hora se llena la portería?">When does the gate get crowded?</h2>
+        <p data-es="Voxxel cuenta entradas y salidas por franja horaria. Si el pico coincide con la llegada de los colectivos, podés anticiparte y abrir otro molinete.">Voxxel counts people coming and going by time of day. If the rush coincides with the buses arriving, you can open another turnstile before the line forms.</p>
       </section>
 
       <section id="accesos" aria-labelledby="access-title">
         <figure class="scene" data-src="assets/accesos.mp4">
-          <img src="assets/accesos.webp?v=2" alt="Una trayectoria naranja cruza el ingreso al sector de mantenimiento, delimitado por un cerco alrededor de dos tanques." width="1136" height="996" loading="lazy">
+          <img src="assets/accesos.webp?v=2" alt="An orange path leads through the gate of a fenced maintenance area with two tanks." data-alt-es="Una trayectoria naranja cruza el ingreso al sector de mantenimiento, delimitado por un cerco alrededor de dos tanques." width="1136" height="996" loading="lazy">
         </figure>
-        <h2 id="access-title">¿Cada ingreso tiene autorización?</h2>
-        <p>Compará los cruces a una zona restringida con el registro de accesos. Si entraron dos personas y se leyó una sola credencial, sabés qué momento revisar.</p>
+        <h2 id="access-title" data-es="¿Cada ingreso tiene autorización?">Was everyone cleared to enter?</h2>
+        <p data-es="Compará los cruces a una zona restringida con el registro de accesos. Si entraron dos personas y se leyó una sola credencial, sabés qué momento revisar.">Compare entries into a restricted area with the access log. If two people enter on a single badge scan, you know exactly when to review the footage.</p>
       </section>
 
       <section id="seguridad" aria-labelledby="gear-title">
         <figure class="scene" data-src="assets/proteccion.mp4">
-          <img src="assets/proteccion.webp?v=2" alt="En el vestuario, un operario se prepara junto a los cascos y otros dos pasan al área de trabajo con casco y chaleco." width="1136" height="688" loading="lazy">
+          <img src="assets/proteccion.webp?v=2" alt="One worker gets ready in the locker room while two others enter the work area wearing hard hats and safety vests." data-alt-es="En el vestuario, un operario se prepara junto a los cascos y otros dos pasan al área de trabajo con casco y chaleco." width="1136" height="688" loading="lazy">
         </figure>
-        <h2 id="gear-title">¿Casco y chaleco puestos?</h2>
-        <p>Voxxel señala los ingresos en los que no se ve el casco o el chaleco. El equipo de seguridad puede revisar ese momento y confirmar si faltaba protección.</p>
+        <h2 id="gear-title" data-es="¿Casco y chaleco puestos?">Hard hat and vest on?</h2>
+        <p data-es="Voxxel señala los ingresos en los que no se ve el casco o el chaleco. El equipo de seguridad puede revisar ese momento y confirmar si faltaba protección.">Voxxel flags entries where a hard hat or safety vest isn’t visible. Your safety team can check the footage to see whether the gear was missing.</p>
       </section>
 
       <section id="trayectorias" aria-labelledby="routes-title">
         <figure class="scene" data-src="assets/cruces.mp4">
-          <img src="assets/cruces.webp?v=2" alt="En un depósito, las trayectorias de un autoelevador y un peatón se encuentran en la senda entre estanterías." width="1136" height="900" loading="lazy">
+          <img src="assets/cruces.webp?v=2" alt="The paths of a forklift and a pedestrian meet at a crossing between warehouse shelves." data-alt-es="En un depósito, las trayectorias de un autoelevador y un peatón se encuentran en la senda entre estanterías." width="1136" height="900" loading="lazy">
         </figure>
-        <h2 id="routes-title">¿Dónde se cruzan peatones y equipos?</h2>
-        <p>Antes de cambiar el sentido de un pasillo, medí cuántas veces coinciden un autoelevador y un peatón en la senda. Repetí el conteo con el nuevo recorrido.</p>
+        <h2 id="routes-title" data-es="¿Dónde se cruzan peatones y equipos?">Where do people and forklifts cross paths?</h2>
+        <p data-es="Antes de cambiar el sentido de un pasillo, medí cuántas veces coinciden un autoelevador y un peatón en la senda. Repetí el conteo con el nuevo recorrido.">Before making an aisle one-way, count how often a forklift and a pedestrian share the crossing. Repeat the count after changing the route.</p>
       </section>
 
       <section id="espera" aria-labelledby="wait-title">
         <span id="ahorro" class="legacy-anchor" aria-hidden="true"></span>
         <figure class="scene" data-src="assets/espera.mp4">
-          <img src="assets/espera.webp?v=2" alt="Dos camiones esperan mientras otros dos ocupan los muelles de carga del galpón." width="1138" height="748" loading="lazy">
+          <img src="assets/espera.webp?v=2" alt="Two trucks wait while two others occupy the loading docks." data-alt-es="Dos camiones esperan mientras otros dos ocupan los muelles de carga del galpón." width="1138" height="748" loading="lazy">
         </figure>
-        <h2 id="wait-title">¿Cuánto se espera en el muelle?</h2>
-        <p>Medí el tiempo desde que cada camión se suma a la fila hasta que empieza la carga. Compará los turnos para ver si espaciar las llegadas acorta la espera.</p>
+        <h2 id="wait-title" data-es="¿Cuánto se espera en el muelle?">How long is the wait at the dock?</h2>
+        <p data-es="Medí el tiempo desde que cada camión se suma a la fila hasta que empieza la carga. Compará los turnos para ver si espaciar las llegadas acorta la espera.">Measure the time from when each truck joins the line to when loading starts. Compare shifts to see whether staggering arrivals cuts the wait.</p>
       </section>
 
       <section id="ciclos" aria-labelledby="cycles-title">
         <figure class="scene" data-src="assets/ciclos.mp4">
-          <img src="assets/ciclos.webp?v=2" alt="Dos camiones recorren un circuito entre una excavadora que carga roca y una tolva de descarga." width="1138" height="718" loading="lazy">
+          <img src="assets/ciclos.webp?v=2" alt="Two trucks travel between an excavator loading rock and a discharge hopper." data-alt-es="Dos camiones recorren un circuito entre una excavadora que carga roca y una tolva de descarga." width="1138" height="718" loading="lazy">
         </figure>
-        <h2 id="cycles-title">¿Dónde pierde tiempo el camión?</h2>
-        <p>En cada vuelta, medí por separado la carga, el traslado, las maniobras y la descarga. Una demora junto a la pala se resuelve distinto que una cola frente a la tolva.</p>
+        <h2 id="cycles-title" data-es="¿Dónde pierde tiempo el camión?">Where does the truck lose time?</h2>
+        <p data-es="En cada vuelta, medí por separado la carga, el traslado, las maniobras y la descarga. Una demora junto a la pala se resuelve distinto que una cola frente a la tolva.">Measure loading, travel, maneuvering and unloading time separately on each trip. A delay at the excavator calls for a different fix than a queue at the hopper.</p>
       </section>
 
       <section id="pesajes" aria-labelledby="scale-title">
         <figure class="scene" data-src="assets/balanza.mp4">
-          <img src="assets/balanza.webp?v=2" alt="Un camión cargado de roca se detiene sobre la plataforma de pesaje frente a una barrera." width="1138" height="624" loading="lazy">
+          <img src="assets/balanza.webp?v=2" alt="A truck carrying rock stops on a weighbridge in front of a barrier." data-alt-es="Un camión cargado de roca se detiene sobre la plataforma de pesaje frente a una barrera." width="1138" height="624" loading="lazy">
         </figure>
-        <h2 id="scale-title">¿Cada viaje tiene su ticket?</h2>
-        <p>La cámara registra el paso del camión y la balanza aporta el peso. Cruzá los horarios para encontrar viajes sin ticket o registros duplicados.</p>
+        <h2 id="scale-title" data-es="¿Cada viaje tiene su ticket?">Does every trip have a weigh ticket?</h2>
+        <p data-es="La cámara registra el paso del camión y la balanza aporta el peso. Cruzá los horarios para encontrar viajes sin ticket o registros duplicados.">The camera records when each truck passes. The scale records its weight. Match the timestamps to find missing or duplicate tickets.</p>
       </section>
 
       <section id="fuera-de-horario" aria-labelledby="night-title">
         <figure class="scene" data-src="assets/noche.mp4">
-          <img src="assets/noche.webp?v=2" alt="Una camioneta circula de noche entre los contenedores y los portones cerrados de un depósito." width="1138" height="780" loading="lazy">
+          <img src="assets/noche.webp?v=2" alt="A pickup truck drives between containers and closed warehouse gates at night." data-alt-es="Una camioneta circula de noche entre los contenedores y los portones cerrados de un depósito." width="1138" height="780" loading="lazy">
         </figure>
-        <h2 id="night-title">¿Qué se mueve después del cierre?</h2>
-        <p>Definí el horario del depósito y revisá los movimientos de personas o vehículos fuera de esa franja. Contrastalos con las entregas y tareas de mantenimiento previstas.</p>
+        <h2 id="night-title" data-es="¿Qué se mueve después del cierre?">What moves after hours?</h2>
+        <p data-es="Definí el horario del depósito y revisá los movimientos de personas o vehículos fuera de esa franja. Contrastalos con las entregas y tareas de mantenimiento previstas.">Set your warehouse hours and check for people or vehicles moving around after closing. Compare them with scheduled deliveries and maintenance.</p>
       </section>
     </div>
-    <address id="contacto" aria-label="Contacto">
+    <address id="contacto" aria-label="Contact" data-label-es="Contacto">
       <span id="email">hello@datarock.ai</span>
-      <button class="copy" type="button" aria-label="Copiar el correo" title="Copiar el correo" hidden>
+      <button class="copy" type="button" aria-label="Copy email address" data-label-es="Copiar el correo" title="Copy email address" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
       </button>
       <span class="feedback" role="status"></span>
@@ -150,29 +151,29 @@
       <img src="assets/datarock.svg" alt="Datarock.AI" width="156" height="32">
       <span aria-hidden="true">↗</span>
     </a>
-    <button data-open-dialog="credits-dialog">Créditos</button>
-    <button data-open-dialog="privacy-dialog">Privacidad</button>
-    <button data-open-dialog="terms-dialog">Condiciones de uso</button>
-    <a href="#top">Volver arriba ↑</a>
+    <button data-open-dialog="credits-dialog" data-es="Créditos">Credits</button>
+    <button data-open-dialog="privacy-dialog" data-es="Privacidad">Privacy</button>
+    <button data-open-dialog="terms-dialog" data-es="Condiciones de uso">Terms of use</button>
+    <a href="#top" data-es="Volver arriba ↑">Back to top ↑</a>
   </footer>
   <dialog id="credits-dialog" aria-labelledby="credits-title">
-    <button class="close-dialog" aria-label="Cerrar">×</button>
-    <h2 id="credits-title">Las imágenes</h2>
-    <p>La cantera es una ilustración creada con AI para Voxxel. La nube de puntos es una interpretación gráfica de esa imagen. Las nueve maquetas se modelaron en Blender para mostrar cómo se mueve una operación industrial.</p>
-    <p>Anton, Space Grotesk y DM Sans se distribuyen bajo la licencia SIL Open Font License.</p>
+    <button class="close-dialog" aria-label="Close" data-label-es="Cerrar">×</button>
+    <h2 id="credits-title" data-es="Las imágenes">About the images</h2>
+    <p data-es="La cantera es una ilustración creada con AI para Voxxel. La nube de puntos es una interpretación gráfica de esa imagen. Las nueve maquetas se modelaron en Blender para mostrar cómo se mueve una operación industrial.">The quarry is an AI illustration created for Voxxel. The point cloud is a graphic interpretation of that image. We built the nine scale models in Blender to show how people and vehicles move through an industrial site.</p>
+    <p data-es="Anton, Space Grotesk y DM Sans se distribuyen bajo la licencia SIL Open Font License.">Anton, Space Grotesk and DM Sans are distributed under the SIL Open Font License.</p>
   </dialog>
   <dialog id="privacy-dialog" aria-labelledby="privacy-title">
-    <button class="close-dialog" aria-label="Cerrar">×</button>
-    <h2 id="privacy-title">Privacidad</h2>
-    <p>Este sitio no accede a tus cámaras.</p>
-    <p>Los flujos se pueden medir sin identificar a cada persona. Antes de analizar imágenes de una operación, acordamos qué se registra, quién puede revisarlo y por cuánto tiempo.</p>
-    <p>Este sitio no utiliza cookies de publicidad ni analítica propia. El proveedor de alojamiento puede procesar datos técnicos para servir la página.</p>
+    <button class="close-dialog" aria-label="Close" data-label-es="Cerrar">×</button>
+    <h2 id="privacy-title" data-es="Privacidad">Privacy</h2>
+    <p data-es="Este sitio no accede a tus cámaras.">This site does not access your cameras.</p>
+    <p data-es="Los flujos se pueden medir sin identificar a cada persona. Antes de analizar imágenes de una operación, acordamos qué se registra, quién puede revisarlo y por cuánto tiempo.">We can measure traffic flows without identifying individuals. Before analyzing footage from your site, we agree on what to record, who can review it and how long to keep it.</p>
+    <p data-es="Este sitio no utiliza cookies de publicidad ni analítica propia. El proveedor de alojamiento puede procesar datos técnicos para servir la página.">This site uses no advertising cookies or first-party analytics. Our hosting provider may process technical data to serve the page.</p>
   </dialog>
   <dialog id="terms-dialog" aria-labelledby="terms-title">
-    <button class="close-dialog" aria-label="Cerrar">×</button>
-    <h2 id="terms-title">Condiciones de uso</h2>
-    <p>La precisión depende del encuadre, la iluminación y la cobertura de las cámaras. Contrastamos los eventos con los registros de tu operación y con una revisión humana de las imágenes.</p>
-    <p>El peso lo aporta la balanza y las autorizaciones corresponden al sistema de accesos. Los avisos de Voxxel complementan los procedimientos de seguridad de cada lugar.</p>
+    <button class="close-dialog" aria-label="Close" data-label-es="Cerrar">×</button>
+    <h2 id="terms-title" data-es="Condiciones de uso">Terms of use</h2>
+    <p data-es="La precisión depende del encuadre, la iluminación y la cobertura de las cámaras. Contrastamos los eventos con los registros de tu operación y con una revisión humana de las imágenes.">Accuracy depends on camera angles, lighting and coverage. We check events against your site records and have people review the footage.</p>
+    <p data-es="El peso lo aporta la balanza y las autorizaciones corresponden al sistema de accesos. Los avisos de Voxxel complementan los procedimientos de seguridad de cada lugar.">The scale provides the weight. Your access control system determines who is authorized to enter. Voxxel alerts supplement your site’s safety procedures.</p>
   </dialog>
 </body>
 </html>

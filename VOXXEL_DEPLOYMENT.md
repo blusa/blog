@@ -1,6 +1,8 @@
 # Voxxel.ai
 
-Sitio estático en español sobre visión artificial para analizar flujos, trayectorias, accesos y tiempos en minas, plantas y depósitos.
+Sitio estático en inglés y español sobre visión artificial para analizar flujos, trayectorias, accesos y tiempos en minas, plantas y depósitos.
+
+En una visita nueva se muestra en inglés. El selector ES/EN guarda la elección explícita en `voxxel-lang` en este dominio. El HTML de la portada y el de error están en inglés y conservan la traducción al español en atributos de datos. Probar ambos idiomas, también con almacenamiento bloqueado.
 
 ## Publicación
 

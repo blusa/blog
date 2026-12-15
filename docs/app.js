@@ -1,16 +1,58 @@
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const language = $('#language');
+  let lang = 'en';
+  try {
+    if (localStorage.getItem('voxxel-lang') === 'es') lang = 'es';
+  } catch { /* A blocked storage API should not disable the language control. */ }
+
+  const labels = {
+    en: {pause:'Pause animation', play:'Play animation', replay:'Replay animation'},
+    es: {pause:'Pausar la animación', play:'Reproducir la animación', replay:'Repetir la animación'}
+  };
+  const translations = [...document.querySelectorAll('[data-es], [data-alt-es], [data-label-es]')].map(node => {
+    const attr = node.dataset.altEs ? 'alt' : node.dataset.labelEs ? 'aria-label' : null;
+    const en = attr ? node.getAttribute(attr) : node.textContent;
+    const es = node.dataset.es || node.dataset.altEs || node.dataset.labelEs;
+    return () => {
+      const value = lang === 'es' ? es : en;
+      if (attr) node.setAttribute(attr, value);
+      else node.textContent = value;
+    };
+  });
+
+  function setLanguage() {
+    document.documentElement.lang = lang;
+    for (const update of translations) update();
+    language.textContent = lang === 'en' ? 'ES' : 'EN';
+    language.setAttribute('aria-label', lang === 'en' ? 'Cambiar a español' : 'Switch to English');
+    for (const button of document.querySelectorAll('.motion')) {
+      control(button.dataset.action || 'replay', button);
+    }
+    if ($('.copy')) {
+      $('.copy').title = $('.copy').getAttribute('aria-label');
+      $('.feedback').textContent = '';
+    }
+  }
+  language.addEventListener('click', () => {
+    lang = lang === 'en' ? 'es' : 'en';
+    try { localStorage.setItem('voxxel-lang', lang); } catch {}
+    setLanguage();
+  });
+  setLanguage();
+  language.hidden = false;
+
   const mine = $('.mine');
+  if (!mine) return; // The error page shares the language switch.
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const cloud = $('.cloud');
   const motion = $('.motion');
   let animations = [];
 
   function control(action, button = motion) {
-    const labels = {pause:'Pausar la animación', play:'Reproducir la animación', replay:'Repetir la animación'};
     button.dataset.action = action;
-    button.setAttribute('aria-label', labels[action]);
+    button.setAttribute('aria-label', labels[lang][action]);
   }
 
   function settle() {
@@ -135,14 +177,14 @@
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(address.textContent);
-        feedback.textContent = 'Correo copiado';
+        feedback.textContent = lang === 'en' ? 'Email address copied' : 'Correo copiado';
       } catch {
         const range = document.createRange();
         range.selectNodeContents(address);
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        feedback.textContent = 'Seleccioná Copiar para guardar el correo';
+        feedback.textContent = lang === 'en' ? 'Select Copy to save the address' : 'Seleccioná Copiar para guardar el correo';
       }
       clearTimeout(clearFeedback);
       clearFeedback = setTimeout(() => { feedback.textContent = ''; }, 3500);
