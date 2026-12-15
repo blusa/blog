@@ -9,7 +9,7 @@ Sitio estático en español sobre visión artificial para analizar flujos, traye
 - Rama de GitHub Pages: `voxxel-landing`
 - Carpeta publicada: `/docs`
 - `docs/CNAME` conserva el dominio; `docs/.nojekyll` publica los archivos sin Jekyll.
-- No requiere compilación ni dependencias de ejecución. HTML, CSS, JavaScript, imágenes y fuentes se sirven desde `docs/`.
+- No requiere compilación ni dependencias de ejecución. HTML, CSS, JavaScript, imágenes, videos y fuentes se sirven desde `docs/`.
 - `docs/404.html` ofrece una página de error con acceso al inicio. Los cambios de estilo y JavaScript usan un identificador de versión en sus URLs para evitar mezclar archivos en caché durante una publicación.
 
 GitHub Pages publica los cambios que llegan a `voxxel-landing`. Mantener `/docs` como origen. La raíz contiene el blog anterior.
@@ -24,7 +24,7 @@ Para volver a publicarlo, cambiar la fuente de GitHub Pages a la rama `main`, ca
 
 ## Contenido y alcance
 
-La portada convierte una ilustración de la cantera en una nube de puntos verde y conserva el último cuadro. Nueve maquetas de Blender muestran el cambio de turno y ocho ejemplos de uso. La página de presentación no se conecta a cámaras ni ejecuta detección en producción.
+La portada convierte una ilustración de la cantera en una nube de puntos verde y conserva el último cuadro. Nueve maquetas animadas en Blender muestran el cambio de turno y ocho ejemplos de uso. Publicar juntos el MP4 y el WebP de cada maqueta y comprobar que el sitio acepte solicitudes parciales de video (HTTP 206). La página de presentación no se conecta a cámaras ni ejecuta detección en producción.
 
 El enlace de contacto lleva al correo público del laboratorio en la misma página. La dirección se puede seleccionar y copiar. El sitio no pide datos del visitante.
 

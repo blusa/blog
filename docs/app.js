@@ -7,10 +7,10 @@
   const motion = $('.motion');
   let animations = [];
 
-  function control(action) {
-    const labels = {pause:'Pausar la animación', play:'Continuar la animación', replay:'Repetir la animación'};
-    motion.dataset.action = action;
-    motion.setAttribute('aria-label', labels[action]);
+  function control(action, button = motion) {
+    const labels = {pause:'Pausar la animación', play:'Reproducir la animación', replay:'Repetir la animación'};
+    button.dataset.action = action;
+    button.setAttribute('aria-label', labels[action]);
   }
 
   function settle() {
@@ -60,6 +60,71 @@
   }
   for (const img of mine.querySelectorAll('img')) img.addEventListener('load',start);
   start();
+
+  function setupScene(figure) {
+    const clip = document.createElement('video');
+    if (!clip.canPlayType('video/mp4')) return;
+    clip.muted = true;
+    clip.playsInline = true;
+    clip.preload = 'none';
+    clip.setAttribute('aria-hidden', 'true');
+
+    const button = motion.cloneNode(true);
+    button.hidden = false;
+    button.setAttribute('aria-describedby', figure.closest('section').getAttribute('aria-labelledby'));
+    control('play', button);
+    figure.append(clip, button);
+
+    // Keep the user's choice separate from temporary pauses while scrolling.
+    let requested = !reducedMotion.matches && !navigator.connection?.saveData;
+    let visible = false;
+    function sync() {
+      if (!requested || !visible || document.hidden) {
+        clip.pause();
+        return;
+      }
+      if (!clip.src) clip.src = figure.dataset.src;
+      if (clip.ended) clip.currentTime = 0;
+      clip.play().catch(error => {
+        if (error.name === 'AbortError') return;
+        requested = false;
+        control('play', button);
+      });
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= .42) visible = true;
+      else if (entry.intersectionRatio < .05) visible = false;
+      sync();
+    }, {threshold:[.05, .42]});
+    observer.observe(figure);
+    document.addEventListener('visibilitychange', sync);
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        requested = false;
+        sync();
+      }
+    });
+    button.addEventListener('click', () => {
+      requested = clip.paused;
+      visible = true;
+      sync();
+    });
+    clip.addEventListener('play', () => control('pause', button));
+    clip.addEventListener('playing', () => figure.classList.add('has-frame'));
+    clip.addEventListener('pause', () => control('play', button));
+    clip.addEventListener('ended', () => {
+      requested = false;
+      control('replay', button);
+    });
+    clip.addEventListener('error', () => {
+      requested = false;
+      observer.disconnect();
+      figure.classList.remove('has-frame');
+      button.hidden = true;
+    });
+  }
+  if ('IntersectionObserver' in window) document.querySelectorAll('.scene').forEach(setupScene);
 
   const copy = $('.copy');
   if (navigator.clipboard?.writeText) {
