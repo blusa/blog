@@ -3,128 +3,147 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111410">
-  <meta name="description" content="Medí esperas, verificá viajes y revisá eventos de seguridad en tu mina con Voxxel.ai. Calculá el costo de las esperas y definí un piloto con tus cámaras.">
-  <meta property="og:title" content="Voxxel.ai — Cada minuto pesa.">
-  <meta property="og:description" content="Visión artificial para mejorar tu operación minera y cuidar personas, activos y zonas críticas.">
+  <meta name="theme-color" content="#080f0e">
+  <meta name="description" content="Explorá el flujo de personas y vehículos en tu mina, planta o depósito. Definí un piloto de visión artificial para revisar accesos, trayectorias y tiempos de espera.">
+  <meta property="og:title" content="Voxxel.ai — Así se mueve tu operación.">
+  <meta property="og:description" content="Usá las cámaras de tu operación para estudiar recorridos, cruces, accesos a zonas restringidas y tiempos de espera.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://voxxel.ai/">
-  <meta property="og:image" content="https://voxxel.ai/assets/cover.jpg">
-  <meta property="og:image:alt" content="Camión minero en una rampa a cielo abierto">
+  <meta property="og:image" content="https://voxxel.ai/assets/cover.jpg?v=2">
+  <meta property="og:image:alt" content="Una nube de puntos verdes dibuja un camión en la curva de una cantera.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://voxxel.ai/">
-  <title>Voxxel.ai — Visión artificial para minería</title>
+  <title>Voxxel.ai — Visión artificial para minas, plantas y depósitos</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261215.3">
+  <link rel="stylesheet" href="styles.css?v=20261215.4">
   <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="app.js?v=20261215.3" defer></script>
-  <noscript><style>.survey,.divider,#view,.view-mode,.controls,.play,.topics,[data-open-pilot],[data-open-dialog]{display:none}</style></noscript>
+  <script src="app.js?v=20261215.4" defer></script>
+  <noscript><style>#pilot-form,[data-open-dialog]{display:none}</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <header id="top">
-    <a class="brand" href="#top" aria-label="Voxxel.ai, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5h9l5 11 5-11h9L16 31Z" fill="currentColor"/><path d="M12 2h8l-4 9Z" fill="currentColor" opacity=".48"/></svg><span>voxxel<span class="brand-ai">.ai</span></span></a>
-    <nav aria-label="Principal"><a href="#solucion">Aplicaciones</a><a href="#ahorro">Calculadora</a></nav>
-    <button class="launch" data-open-pilot>Definí tu piloto <span aria-hidden="true">↗</span></button>
+    <a class="brand" href="#top" aria-label="Voxxel.ai, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5h9l5 11 5-11h9L16 31Z" fill="currentColor"/><path d="M12 2h8l-4 9Z" fill="currentColor" opacity=".48"/></svg>
+      <span>voxxel<span class="brand-ai">.ai</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#solucion">Qué medimos</a>
+      <a class="launch" href="#piloto">Armá tu piloto <span aria-hidden="true">↘</span></a>
+    </nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="headline">
       <div class="mine">
-        <picture>
+        <picture class="quarry">
           <source media="(max-aspect-ratio: 1/1)" srcset="assets/quarry-tall.webp">
-          <img src="assets/quarry.webp" fetchpriority="high" alt="Un camión levanta polvo en el camino de una mina a cielo abierto. Ilustración.">
+          <img src="assets/quarry.webp" fetchpriority="high" alt="La imagen de un camión en la curva de una cantera se transforma en una nube de puntos verdes. Ilustración.">
         </picture>
-        <div class="survey" aria-hidden="true"><canvas></canvas></div>
-        <div class="divider" aria-hidden="true">
-          <svg viewBox="0 0 44 44"><path d="M16.5 17 11 22l5.5 5M27.5 17 33 22l-5.5 5"/></svg>
-        </div>
-        <input type="range" id="view" min="0" max="100" value="78" aria-label="Comparar ilustración y nube de puntos" aria-describedby="view-note">
+        <div class="tint"></div>
+        <picture class="cloud" aria-hidden="true">
+          <source media="(max-aspect-ratio: 1/1)" srcset="assets/points-tall.webp">
+          <img src="assets/points.webp" alt="">
+        </picture>
       </div>
       <div class="lead">
-        <div class="label"><i></i>Visión artificial para minería</div>
-        <h1 id="headline">Cada minuto<br>pesa<span>.</span></h1>
-        <p>¿Cuánto tiempo pasa un camión en la fila? Con las cámaras de tu mina, Voxxel mide la espera desde que llega hasta que empieza la carga.</p>
-        <a class="jump" href="#ahorro">Calculá cuánto cuesta <span aria-hidden="true">↘</span></a>
+        <h1 id="headline">Así se mueve <br>tu operación<span>.</span></h1>
+        <p>Con las cámaras de tu mina, planta o depósito, Voxxel analiza el flujo de personas y vehículos, los accesos y los tiempos de espera.</p>
+        <a class="jump" href="#solucion">Ver un cambio de turno <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-base">
-        <a href="#solucion" class="label"><span aria-hidden="true">↓</span>Explorar</a>
-        <button class="view-mode" id="view-note"><svg aria-hidden="true" viewBox="0 0 26 20"><path d="M1 2h11M1 7h11M1 12h11M1 17h11M16 2h2m4 0h2M16 7h2m4 0h2m-8 5h2m4 0h2m-8 5h2m4 0h2"/></svg><span>Ver nube de puntos</span></button>
-      </div>
+      <button class="motion" type="button" hidden aria-label="Repetir la animación">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="replay" d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/>
+          <path class="pause" d="M8 5v14m8-14v14"/>
+          <path class="play" d="M7 4.5 19 12 7 19.5Z"/>
+        </svg>
+      </button>
     </section>
-    <section class="stories" id="solucion" aria-label="Aplicaciones">
+
+    <section class="shift" id="solucion" aria-labelledby="shift-title">
       <span id="operacion" class="legacy-anchor" aria-hidden="true"></span>
       <span id="seguridad" class="legacy-anchor" aria-hidden="true"></span>
-      <div class="section-bar"><h2 class="label"><i></i>En la operación</h2>
-        <div class="controls">
-          <span class="index">01 / 06</span>
-          <button type="button" data-step="-1" aria-label="Aplicación anterior">←</button>
-          <button type="button" data-step="1" aria-label="Aplicación siguiente">→</button>
-        </div>
+      <div class="story">
+        <h2 id="shift-title">¿Qué pasa en el cambio de turno?</h2>
+        <p>En la portería, contá cuántas personas entran y salen por hora. Si alguien cruza a una zona restringida, contrastá el momento del ingreso con el registro de accesos.</p>
+        <p>En el patio, seguí las trayectorias de peatones y camiones. Si la fila de carga bloquea el paso peatonal, probá espaciar los despachos y compará los tiempos de espera.</p>
       </div>
-      <div class="chapter">
-        <figure>
-          <video id="loading" loop muted playsinline preload="none" poster="assets/loading-poster.jpg" aria-label="Excavadora cargando un camión"><source src="assets/loading-720.mp4" type="video/mp4"></video>
-          <video hidden id="aerial" loop muted playsinline preload="none" poster="assets/aerial-poster.jpg" aria-label="Vista aérea de una cantera"><source src="assets/aerial-720.mp4" type="video/mp4"></video>
-          <img hidden id="haul" src="assets/haul.webp" loading="lazy" alt="Detalle de un camión de carga">
-          <img hidden id="people" src="assets/safety-workers.jpg" loading="lazy" alt="Trabajadores en una cantera">
-          <figcaption>Imagen de referencia</figcaption>
-          <button class="play" aria-label="Reproducir video">▶</button>
-        </figure>
-        <div class="case">
-          <div id="case-copy" aria-live="polite" aria-atomic="true">
-            <p class="label">Carga y despacho</p>
-            <h3>El cuello de botella del turno.</h3>
-            <p class="caption">Contrastá la hora de llegada, el inicio de la carga y la salida de cada camión. Así podés distinguir una fila larga de una carga lenta y ajustar el despacho.</p>
+      <figure>
+        <img src="assets/turno.webp" alt="Maqueta de un patio industrial. La trayectoria de los peatones que salen de la portería cruza la de dos camiones que esperan para entrar al galpón." width="1660" height="1318" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="pilot" id="piloto" aria-labelledby="pilot-title">
+      <div class="proposal">
+        <h2 id="pilot-title">¿Qué querés <br>medir?</h2>
+        <p>El piloto empieza con una pregunta de tu equipo. Elegimos dónde observar, revisamos una muestra autorizada de video y comparamos lo que detecta Voxxel con tus registros.</p>
+        <a class="jump" href="mailto:hello@datarock.ai?subject=Piloto%20Voxxel.ai">Hablemos del piloto <span aria-hidden="true">↗</span></a>
+      </div>
+      <form id="pilot-form">
+        <label for="pilot-goal">Objetivo del piloto</label>
+        <select id="pilot-goal" required>
+          <option value="" selected disabled>Elegí un objetivo</option>
+          <option value="people">Contar personas y medir flujos</option>
+          <option value="access">Controlar accesos restringidos</option>
+          <option value="paths">Analizar trayectorias y cruces</option>
+          <option value="waits">Reducir tiempos de espera</option>
+          <option value="fleet">Optimizar ciclos de equipos</option>
+          <option value="trips">Conciliar viajes y pesajes</option>
+          <option value="ppe">Verificar casco y chaleco</option>
+          <option value="assets">Detectar actividad fuera de horario</option>
+          <option value="custom">Plantear otra pregunta</option>
+        </select>
+        <div id="custom" hidden>
+          <label for="question">Tu pregunta</label>
+          <textarea id="question" maxlength="500" rows="2" placeholder="¿Qué te gustaría averiguar?"></textarea>
+        </div>
+        <p id="scope" aria-live="polite"></p>
+        <label for="pilot-point">Lugar a observar</label>
+        <input id="pilot-point" maxlength="120" required placeholder="Por ejemplo, la portería">
+        <label for="company">Empresa o proyecto <small>(opcional)</small></label>
+        <input id="company" maxlength="120" autocomplete="organization" placeholder="Nombre del proyecto">
+        <details id="ahorro" hidden>
+          <summary>Estimar el costo de la espera</summary>
+          <div class="inputs">
+            <label>Viajes por día<input id="trips" type="number" min="0" max="300" value="60" inputmode="numeric" required></label>
+            <label>Minutos a recuperar por viaje<input id="minutes" type="number" min="0" max="30" step="0.1" value="5" inputmode="decimal" required></label>
+            <label>Días por mes<input id="days" type="number" min="1" max="31" value="26" inputmode="numeric" required></label>
+            <label>Costo evitable por hora (USD)<input id="rate" type="number" min="0" max="10000" step="0.01" value="50" inputmode="decimal" required></label>
           </div>
-          <button class="jump" data-open-pilot>Probar en mi operación <span aria-hidden="true">↗</span></button>
-        </div>
-      </div>
-      <nav class="topics" aria-label="Elegir aplicación">
-        <button aria-current="true" data-topic="waits">Esperas</button>
-        <button data-topic="trips">Viajes</button>
-        <button data-topic="fleet">Flota</button>
-        <button data-topic="ppe">Personas</button>
-        <button data-topic="access">Accesos</button>
-        <button data-topic="assets">Patrimonio</button>
-      </nav>
-    </section>
-    <section class="savings" id="ahorro" aria-labelledby="saving-title">
-      <div class="section-bar"><h2 class="label" id="saving-title"><i></i>Calculadora de esperas</h2><span class="label">Escenario ilustrativo</span></div>
-      <div class="equation">
-        <div class="outcome" aria-live="polite" aria-atomic="true">
-          <p>Horas que podrías recuperar por mes</p>
-          <div class="hours"><span id="hours-value">130</span> <span>h</span></div>
-          <div class="money">Hasta USD <strong id="savings-value">6.500</strong> de ahorro bruto mensual</div>
-        </div>
-        <div class="calculator">
-          <div class="range-field"><label for="trips">Viajes por día</label><output id="trips-value" for="trips">60</output><input id="trips" type="range" min="0" max="300" step="5" value="60" aria-describedby="calc-note"></div>
-          <div class="range-field"><label for="minutes">Minutos a recuperar por viaje</label><output id="minutes-value" for="minutes">5 min</output><input id="minutes" type="range" min="0" max="30" step="1" value="5"></div>
-          <div class="calc-bottom-inputs"><div><label for="days">Días por mes</label><div class="number-wrap"><input id="days" type="number" min="1" max="31" step="1" value="26" inputmode="numeric"><span>días</span></div></div><div><label for="rate">Costo evitable por hora</label><div class="number-wrap"><span>USD</span><input id="rate" type="number" min="0" max="10000" step="0.01" value="50" inputmode="decimal"></div></div></div>
-          <p class="calc-error" id="calc-error" role="alert" hidden></p>
-          <p id="calc-note">Ingresá solo el costo que dejarías de pagar. Si la hora liberada suma capacidad pero el gasto sigue igual, usá cero. El cálculo excluye instalación, software y soporte.</p>
-          <button class="button button-dark calculator-cta" data-open-pilot>Incluir en mi piloto <span aria-hidden="true">↗</span></button>
-        </div>
-      </div>
-    </section>
-    <section class="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Antes del piloto<span>.</span></h2>
-      <div>
-        <details><summary>¿Sirven las cámaras que ya tenemos?</summary><p>Revisamos ubicación, resolución, encuadre e iluminación. Si la imagen permite observar el evento, evaluamos su uso. Si falta cobertura, definimos el ajuste necesario.</p></details>
-        <details><summary>¿Cómo se demuestra el ahorro?</summary><p>Acordamos una línea de base y un cambio operativo. El ahorro se mide sobre gastos que realmente bajan. Las horas liberadas también pueden representar capacidad adicional.</p></details>
-        <details><summary>¿Se integra con balanzas y registros?</summary><p>El piloto puede incluir la conciliación con GPS, partes y planillas. La visión aporta evidencia en un punto y la balanza aporta el peso transportado.</p></details>
-        <details><summary>¿Qué pasa con el polvo o la poca luz?</summary><p>Probamos con imágenes de tu operación, también en condiciones difíciles. Medimos eventos omitidos y falsas alertas antes de definir dónde conviene usar el sistema.</p></details>
-        <details><summary>¿Cómo se revisan los avisos de seguridad?</summary><p>Definimos reglas, horarios y un responsable por sector. Cada aviso conserva su contexto visual para revisión humana. La visión complementa los procedimientos de seguridad existentes.</p></details>
-        <details><summary>¿Qué necesitamos para empezar?</summary><p>Una pregunta operativa, un responsable y una muestra autorizada de imágenes y registros. Con eso definimos el punto de captura, los eventos y el criterio de éxito.</p></details>
-      </div>
+          <p id="estimate" role="status"></p>
+          <p class="note">Ejemplo editable. Usá cero si liberar tiempo no reduce el gasto. La estimación excluye instalación, software y soporte. Cerrá esta sección para omitirla del plan.</p>
+        </details>
+        <button class="button button-dark" type="submit">Descargar plan del piloto <span aria-hidden="true">↓</span></button>
+        <p class="note" id="form-status" role="status">El archivo se genera en tu navegador. Vos decidís con quién compartirlo.</p>
+      </form>
     </section>
   </main>
   <footer>
-    <div class="ending" id="piloto"><a class="brand" href="#top" aria-label="Voxxel.ai, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 5h9l5 11 5-11h9L16 31Z" fill="currentColor"/><path d="M12 2h8l-4 9Z" fill="currentColor" opacity=".48"/></svg><span>voxxel<span class="brand-ai">.ai</span></span></a><button class="launch" data-open-pilot>Definí tu piloto <span aria-hidden="true">↗</span></button></div>
-    <div class="fine"><span>© 2026 Voxxel.ai</span><button data-open-dialog="credits-dialog">Créditos</button><button data-open-dialog="privacy-dialog">Privacidad</button><button data-open-dialog="terms-dialog">Condiciones de uso</button><a href="#top">Volver arriba ↑</a></div>
+    <a href="https://datarock.ai/" class="lab">Datarock.AI <span aria-hidden="true">↗</span></a>
+    <button data-open-dialog="credits-dialog">Créditos</button>
+    <button data-open-dialog="privacy-dialog">Privacidad</button>
+    <button data-open-dialog="terms-dialog">Condiciones de uso</button>
+    <a href="#top">Volver arriba ↑</a>
   </footer>
-<dialog class="dialog pilot-dialog" id="pilot-dialog" aria-labelledby="dialog-title"><button class="close-dialog" data-close-dialog aria-label="Cerrar">×</button><span class="eyebrow">Voxxel.ai / Alcance</span><h2 id="dialog-title">Dale forma<br>a tu piloto.</h2><p class="dialog-intro">Elegí un punto y el objetivo. Te llevás un brief para compartir con tu equipo.</p><form id="pilot-form"><label for="company">Empresa o proyecto</label><input id="company" name="company" placeholder="Nombre de tu operación" autocomplete="organization" maxlength="120" required><div class="form-columns"><div><label for="pilot-point">Punto a observar</label><select id="pilot-point" name="point"><option>Zona de carga</option><option>Balanza</option><option>Acceso / portería</option><option>Zona de descarga</option></select></div><div><label for="pilot-goal">Objetivo principal</label><select id="pilot-goal" name="goal"><option value="waits">Reducir esperas</option><option value="trips">Verificar viajes</option><option value="fleet">Evaluar uso de flota</option></select></div></div><div class="brief-preview" id="brief-preview"><span>Alcance propuesto</span><p>Registrar llegadas, inicio de atención y salidas. Contrastar tiempos con registros manuales y evaluar un cambio de programación.</p></div><p class="form-privacy">El archivo se crea en tu navegador. Solo vos decidís con quién compartirlo.</p><button class="button button-lime" type="submit">Descargar brief del piloto <span aria-hidden="true">↓</span></button><p class="form-status" id="form-status" role="status"></p></form></dialog>
-<dialog class="dialog text-dialog" id="credits-dialog" aria-labelledby="credits-title"><button class="close-dialog" data-close-dialog aria-label="Cerrar">×</button><span class="eyebrow">Material audiovisual</span><h2 id="credits-title">Acerca de las imágenes</h2><p>La portada y el primer plano del camión son ilustraciones creadas con AI para Voxxel. La nube de puntos es una interpretación gráfica de la portada. Los videos y la foto de los trabajadores son material de referencia.</p><ul><li><a href="https://www.pexels.com/video/excavator-loading-dump-truck-in-open-pit-mine-35650013/" target="_blank" rel="noopener noreferrer">Excavadora cargando un camión — Pexels ↗</a></li><li><a href="https://www.pexels.com/video/aerial-view-of-quarry-with-turquoise-pond-28668454/" target="_blank" rel="noopener noreferrer">Vista aérea de una cantera — David Pickup / Pexels ↗</a></li><li><a href="https://www.pexels.com/photo/workers-on-construction-site-5553499/" target="_blank" rel="noopener noreferrer">Trabajadores en cantera — Emre Baykara / Pexels ↗</a></li></ul><p>Utilizados bajo la <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">licencia Pexels</a>. La aparición de equipos o marcas no implica asociación ni respaldo comercial.</p><p>Tipografías Anton, Space Grotesk y DM Sans, distribuidas bajo SIL Open Font License.</p></dialog>
-<dialog class="dialog text-dialog" id="privacy-dialog" aria-labelledby="privacy-title"><button class="close-dialog" data-close-dialog aria-label="Cerrar">×</button><span class="eyebrow">Privacidad</span><h2 id="privacy-title">Tus datos,<br>en tu navegador.</h2><p>Esta landing no envía los valores de la calculadora ni los datos del brief a un servidor de Voxxel. No utiliza cookies de publicidad ni analítica propia.</p><p>El brief se genera como un archivo local que podés descargar y compartir por tu cuenta. Los videos y las tipografías están incluidos en el sitio.</p><p>El proveedor de alojamiento puede procesar datos técnicos necesarios para servir la página y controlar el acceso. Los enlaces externos tienen sus propias políticas.</p></dialog>
-<dialog class="dialog text-dialog" id="terms-dialog" aria-labelledby="terms-title"><button class="close-dialog" data-close-dialog aria-label="Cerrar">×</button><span class="eyebrow">Condiciones de uso</span><h2 id="terms-title">El alcance<br>de esta propuesta.</h2><p>Este sitio presenta aplicaciones de visión artificial para minería. Las escenas y los cálculos son ilustrativos. Los resultados dependen de cada operación.</p><p>El alcance, los costos, las condiciones de instalación y los criterios de éxito de un servicio se definen para cada proyecto. El brief descargable no constituye una contratación ni una solicitud enviada a Voxxel.</p><p>El material audiovisual tiene fines ilustrativos. Sus autores y licencias se indican en los créditos.</p></dialog>
+  <dialog id="credits-dialog" aria-labelledby="credits-title">
+    <button class="close-dialog" aria-label="Cerrar">×</button>
+    <h2 id="credits-title">Las imágenes</h2>
+    <p>La cantera es una ilustración creada con AI para Voxxel. La nube de puntos es una interpretación gráfica de esa imagen. La maqueta del cambio de turno se modeló en Blender.</p>
+    <p>Las escenas son ilustrativas. Los recorridos y los puntos no provienen de una medición de campo.</p>
+    <p>Anton, Space Grotesk y DM Sans se distribuyen bajo la licencia SIL Open Font License.</p>
+  </dialog>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <button class="close-dialog" aria-label="Cerrar">×</button>
+    <h2 id="privacy-title">Privacidad</h2>
+    <p>El plan se arma en tu navegador. Los datos del formulario se quedan en tu dispositivo. El enlace de contacto abre tu aplicación de correo sin adjuntar el plan.</p>
+    <p>Para un piloto con personas, acordamos qué se registra, quién puede revisarlo y por cuánto tiempo. Podemos trabajar con conteos y trayectorias sin identificar a cada persona.</p>
+    <p>Este sitio no utiliza cookies de publicidad ni analítica propia. El proveedor de alojamiento puede procesar datos técnicos para servir la página.</p>
+  </dialog>
+  <dialog id="terms-dialog" aria-labelledby="terms-title">
+    <button class="close-dialog" aria-label="Cerrar">×</button>
+    <h2 id="terms-title">Alcance del piloto</h2>
+    <p>Con tu equipo evaluamos el encuadre, la iluminación y la cobertura de las cámaras. Contrastamos los eventos con una muestra revisada por personas y medimos omisiones y falsas alertas. Los avisos complementan los procedimientos de seguridad de cada lugar.</p>
+    <p>El peso lo aporta la balanza y las autorizaciones corresponden al sistema de accesos. El piloto puede integrar esas fuentes según la disponibilidad de registros.</p>
+    <p>Los resultados dependen de cada operación. El plan descargado es un borrador. El alcance, los costos y las condiciones se acuerdan con el equipo de Voxxel.</p>
+  </dialog>
 </body>
 </html>

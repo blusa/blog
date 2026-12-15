@@ -1,21 +1,25 @@
-# Voxxel.ai · Cada minuto pesa
+# Voxxel.ai · Así se mueve tu operación
 
-La primera pregunta es cuánto espera un camión antes de que lo carguen. La vista aérea muestra la escala de la mina. Al arrastrar el separador se puede ver el mismo camino dibujado con puntos. Esa imagen es una interpretación gráfica de la ilustración, sin datos de detección ni mediciones de campo.
+La página presenta visión artificial para minas, plantas y depósitos. Parte del flujo de personas y vehículos y termina en una pregunta concreta que el visitante puede llevar a su equipo. El pesaje es una de las opciones del piloto.
 
-## Dirección visual
+## Una transformación en la portada
 
-La marca conserva el negro mineral `#111410`, el lima `#d7f45b`, el papel `#f1f2e9` y el logotipo. Anton le da peso al titular y a las horas de la calculadora. Space Grotesk y DM Sans sostienen la navegación y el texto. Las fuentes se sirven localmente.
+La ilustración en color de la cantera vira al verde y se convierte en una nube de puntos. El efecto nace alrededor del camión y deja fija la última imagen. Dura 4,2 segundos y se puede pausar, continuar o repetir. Con movimiento reducido, ahorro de datos o un enlace a una sección se muestra directamente el estado final. Si falta la imagen de puntos, queda visible la cantera original.
 
-El encuadre cambia en vertical y en pantallas cuadradas. Mantener sincronizados el elemento `picture`, la regla CSS de la portada y la muestra en Canvas para que el camión coincida de ambos lados del separador. El barrido inicial se omite si la persona prefiere menos movimiento o si el navegador indica ahorro de datos.
+Las dos parejas de archivos de `docs/assets/` son `quarry.webp` y `points.webp` en horizontal, y `quarry-tall.webp` y `points-tall.webp` en vertical. Conservar el encuadre compartido en cada par y las condiciones de los dos elementos `picture`. El campo de puntos se calculó a partir de la ilustración. No corresponde a un relevamiento.
 
-## Recorrido
+## Un cambio de turno
 
-Los seis casos comparten una escena. Las flechas y los nombres permiten cambiar el tema. Los videos se detienen al salir de la sección, al elegir otro medio o al ocultar la pestaña. La pregunta de cada caso y la acción para definir el piloto preparan el objetivo y el punto de observación correspondientes.
+La maqueta original `turno.webp`, modelada en Blender, muestra una portería, un cruce peatonal y dos camiones en espera. El texto propone comparar los ingresos a una zona restringida con el registro de accesos, examinar las trayectorias y medir si cambia la espera al espaciar despachos. La cámara por sí sola no establece autorizaciones ni mide el peso.
 
-La calculadora expresa tiempo recuperable por mes como viajes diarios × minutos recuperables por viaje × días operativos ÷ 60. Multiplica las horas por el costo que realmente se dejaría de pagar. El escenario de ejemplo da 130 horas y USD 6.500 antes de instalación, software y soporte. Los importes son ilustrativos.
+## Piloto abierto
 
-El brief se arma en el navegador. Solo el objetivo de reducir esperas incorpora el cálculo válido. Es un archivo descargable para discutir con el equipo. El sitio no envía el formulario.
+El formulario comienza sin un objetivo seleccionado. Cada objetivo propone un lugar de ejemplo y una forma de validarlo. El equipo puede escribir otra pregunta, elegir cualquier lugar y omitir el nombre del proyecto. El navegador arma el TXT localmente. El enlace de contacto abre un correo independiente dirigido a `hello@datarock.ai`.
+
+Solo al elegir reducir tiempos de espera aparece la opción de estimar el costo. Incluir la estimación en el plan únicamente si está abierta. Las horas mensuales se calculan multiplicando viajes por día, minutos recuperables por viaje y días al mes, y dividiendo por 60. El ahorro bruto considera solo los costos que dejarían de pagarse.
 
 ## Comprobación
 
-Desde la raíz, ejecutar `python3 -m http.server 8080 --bind 127.0.0.1 --directory docs` y abrir [la vista local](http://127.0.0.1:8080/). Probar el separador con teclado y arrastre, cambiar entre vertical y horizontal, recorrer las seis aplicaciones, abrir las preguntas y descargar un brief. Probar también cero, decimales y días fuera del intervalo. Verificar que los enlaces anteriores `#operacion`, `#seguridad`, `#solucion`, `#ahorro` y `#piloto` conserven su destino.
+Desde la raíz, ejecutar `python3 -m http.server 8080 --bind 127.0.0.1 --directory docs` y abrir [la vista local](http://127.0.0.1:8080/). Comprobar el encuadre y la pausa en teléfono y escritorio, el estado final al volver a la portada y los enlaces `#operacion`, `#seguridad`, `#solucion`, `#piloto` y `#ahorro`. Este último abre la estimación.
+
+Recorrer los objetivos y descargar los planes, incluido el de una pregunta propia. El ejemplo de 60 viajes, 5 minutos, 26 días y USD 50 por hora da 130 horas y USD 6.500. Probar cero, decimales y días fuera del intervalo. Cerrar la estimación o cambiar de objetivo debe excluirla del archivo. Verificar también el teclado, los diálogos, la página 404 y la ausencia de envíos de datos del formulario.
